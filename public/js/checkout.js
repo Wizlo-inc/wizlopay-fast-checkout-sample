@@ -43,7 +43,7 @@ async function init() {
 
   state.order  = await orderRes.json();
   state.config = await configRes.json();
-  renderOrderSummary(state.order, state.config.products);
+  renderOrderSummary(state.order, [...state.config.products, ...(state.config.plans ?? [])]);
   setupTabs();
 
   if (!state.config.gr4vyId) {
@@ -59,6 +59,7 @@ async function init() {
     return;
   }
 
+  if (state.checkout.subscription) setupSubscriptionCopy(state.checkout.subscription);
   renderFooterLogos();
   renderBnpl(state.checkout.bnpl);
   setupCardForm();
@@ -91,7 +92,7 @@ function selectTab(tab) {
 // ── Cards: Secure Fields ───────────────────────────────────────
 function setupCardForm() {
   const payBtn = document.getElementById('pay-btn');
-  payBtn.textContent = `Pay ${formatCents(state.order.amount, state.order.currency)}`;
+  payBtn.textContent = payLabel();
   payBtn.addEventListener('click', submitCard);
 
   if (!state.checkout.card) {
@@ -562,6 +563,28 @@ function showReturnError() {
   };
   showPaymentError(messages[code] ?? `Payment was not completed (${code.replace(/_/g, ' ')}). Please try another payment method.`);
   history.replaceState(null, '', `/checkout.html?order_id=${orderId}`);
+}
+
+function payLabel() {
+  return state.payLabel ?? `Pay ${formatCents(state.order.amount, state.order.currency)}`;
+}
+
+// ── Subscription plans ─────────────────────────────────────────
+// Plans are card-only (the server returns no BNPL or express options): the card is stored
+// and charged again by the billing engine, so the customer has to agree to that here.
+function setupSubscriptionCopy({ interval, name }) {
+  const price = formatCents(state.order.amount, state.order.currency);
+  const every = interval === 'year' ? 'year' : 'month';
+  // Same arithmetic as the server's first period end (one calendar month or year from today).
+  const next = new Date();
+  if (interval === 'year') next.setFullYear(next.getFullYear() + 1); else next.setMonth(next.getMonth() + 1);
+  const nextLabel = next.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  document.querySelector('#panel-card .consent-text').textContent =
+    `By subscribing, you authorize WizloShop to charge this card ${price} today and ${price} every ${every} after that ` +
+    `(next on ${nextLabel}) until you cancel ${name}. You can update your card or cancel any time from your account page.`;
+  state.payLabel = `Subscribe · ${price}/${interval === 'year' ? 'yr' : 'mo'}`;
+  const payBtn = document.getElementById('pay-btn');
+  if (payBtn) payBtn.textContent = state.payLabel;
 }
 
 // ── Footer logos ───────────────────────────────────────────────

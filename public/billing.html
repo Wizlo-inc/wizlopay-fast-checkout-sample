@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing engine — WizloPay Demo</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/inspector.css" />
+</head>
+<body>
+<!--
+THESIS: The dashboard is a lab you operate, not a wall of KPIs. A scenario plays the real engine forward step by step, and every mark on the day axis names the dunning rule that put it there. Refuses the default tile-grid KPI dashboard as the first screen.
+OWN-WORLD: Wizlo purple on white and gray-50, Inter, hairline rules, tabular numerals; marks are drawn shapes (circle = authorization, square = message, line = deadline) with result carried by fill and label, never color alone. Monospace only for MIDs, codes and file paths.
+STORY: A developer picks a scenario, plays it, sees the engine wait for Friday or stop at a hard decline while outreach keeps going, reads why, and jumps to the code or the gr4vy request.
+FIRST VIEWPORT: Tabs (Lab · Health · Subscriptions) under the title; scenario list on the left; the run panel on the right with Play next step as the primary action, then the three-lane day axis, then the decision log.
+FORM: Scenario lab (candidate 4 of 7), seed key e805aad7.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<div class="page-shell">
+  <header class="topbar">
+    <a href="/" class="topbar-logo">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="#6938ef"/>
+        <path d="M7 8h4l3 8 3-8h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 17h12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      WizloShop
+    </a>
+    <span class="topbar-section">Billing engine</span>
+  </header>
+
+  <main class="lab-main">
+    <div class="lab-head">
+      <div>
+        <h1 class="lab-title">Subscriptions &amp; dunning</h1>
+        <p class="lab-config" id="engine-config">Loading engine settings…</p>
+      </div>
+      <div class="lab-head-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="tick-btn" title="Run one engine tick now instead of waiting for the next one">Run engine tick</button>
+      </div>
+    </div>
+
+    <nav class="lab-tabs" role="tablist" aria-label="Dashboard sections">
+      <button role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="true">Scenario lab</button>
+      <button role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false" tabindex="-1">Health</button>
+      <button role="tab" id="tab-subs" aria-controls="panel-subs" aria-selected="false" tabindex="-1">Subscriptions</button>
+    </nav>
+
+    <!-- ── Lab ─────────────────────────────────────────────── -->
+    <section class="lab-panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="lab-layout">
+        <aside class="scenario-list" aria-label="Scenarios">
+          <h2 class="lab-h2">Scenarios</h2>
+          <p class="lab-help">Each one creates a subscription whose renewal is due now. You then play the engine forward one step at a time.</p>
+          <ul id="scenarios" class="scenarios"></ul>
+          <p class="lab-help lab-help-small" id="sandbox-note"></p>
+        </aside>
+
+        <section class="run" id="run" aria-live="polite">
+          <div class="run-empty" id="run-empty">
+            <svg viewBox="0 0 120 64" class="run-empty-art" aria-hidden="true">
+              <line x1="4" y1="18" x2="116" y2="18" class="ax-lane"/>
+              <line x1="4" y1="40" x2="116" y2="40" class="ax-lane"/>
+              <circle cx="14" cy="18" r="5" class="mk-declined"/>
+              <circle cx="52" cy="18" r="5" class="mk-approved"/>
+              <rect x="10" y="35" width="9" height="9" rx="2" class="mk-msg"/>
+              <rect x="30" y="35" width="9" height="9" rx="2" class="mk-msg"/>
+              <line x1="104" y1="8" x2="104" y2="52" class="mk-deadline"/>
+            </svg>
+            <h2 class="lab-h2">Pick a scenario to start a run</h2>
+            <p class="lab-help">The plan draws retries, outreach and the recovery deadline on one day axis, so you can see the engine wait for payday, stop at a hard decline, or move to another MID, and why.</p>
+          </div>
+
+          <div id="run-body" hidden>
+            <header class="run-head">
+              <div class="run-id">
+                <h2 class="run-title" id="run-title"></h2>
+                <p class="run-meta" id="run-meta"></p>
+              </div>
+              <div class="run-actions">
+                <button type="button" class="btn btn-primary btn-md" id="play-btn">Play next step</button>
+                <button type="button" class="btn btn-secondary btn-md" id="play-all-btn">Play to the end</button>
+              </div>
+            </header>
+
+            <div class="run-status" id="run-status" role="status"></div>
+            <div class="customer-step" id="customer-step" hidden></div>
+
+            <figure class="plan" id="plan">
+              <figcaption class="plan-caption">
+                <span>Plan, in days from the renewal</span>
+                <span class="plan-legend" aria-hidden="true">
+                  <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" class="mk-approved"/><path class="lg-glyph" d="M3.6 6.1l1.6 1.6 3.2-3.3"/></svg>Approved</span>
+                  <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" class="mk-declined"/><path class="lg-glyph" d="M4.2 4.2l3.6 3.6M7.8 4.2l-3.6 3.6"/></svg>Declined</span>
+                  <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" class="mk-failed"/><path class="lg-glyph" d="M6 3.4v3.4M6 8.5v.1"/></svg>MID failed</span>
+                  <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" class="mk-planned"/></svg>Planned</span>
+                  <span><svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="2" class="mk-msg"/></svg>Message</span>
+                  <span><svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="2" class="mk-msg-planned"/></svg>Message planned</span>
+                </span>
+              </figcaption>
+              <div class="plan-scroll"><div class="plan-canvas" id="plan-canvas"></div></div>
+            </figure>
+
+            <div class="run-split">
+              <aside class="run-side">
+                <h3 class="lab-h3">This run</h3>
+                <dl class="facts" id="run-facts"></dl>
+                <div class="run-links">
+                  <a class="btn btn-secondary btn-sm" id="portal-link" target="_blank" rel="noopener">Open customer page</a>
+                  <button type="button" class="btn btn-secondary btn-sm" id="inspect-run">Inspect gr4vy calls</button>
+                  <button type="button" class="link-btn run-clear" id="clear-run">Close this run</button>
+                </div>
+              </aside>
+              <section class="decisions" aria-labelledby="decisions-h">
+                <h3 class="lab-h3" id="decisions-h">What the engine decided</h3>
+                <ol class="decision-log" id="decision-log"></ol>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ── Health ──────────────────────────────────────────── -->
+    <section class="lab-panel" id="panel-health" role="tabpanel" aria-labelledby="tab-health" hidden>
+      <div class="health-head">
+        <p class="lab-help">The Level 4 monitors from the dunning guidance, on real traffic. Scenario-lab runs answer from a script and are left out.</p>
+        <label class="dash-select">Window
+          <select id="days">
+            <option value="1">24 hours</option>
+            <option value="7" selected>7 days</option>
+            <option value="30">30 days</option>
+            <option value="90">90 days</option>
+          </select>
+        </label>
+      </div>
+
+      <table class="scorecard" id="monitors"></table>
+
+      <div class="health-grid">
+        <section class="health-block">
+          <h2 class="lab-h3">Merchant view vs. issuer view</h2>
+          <div class="views" id="views"></div>
+          <p class="dash-note">Issuers score every authorization, not each recovery. Retries that rarely succeed lower the issuer view even when the merchant view looks healthy.</p>
+        </section>
+        <section class="health-block">
+          <h2 class="lab-h3">Approval by traffic type</h2>
+          <table class="acct-table" id="by-kind"></table>
+        </section>
+        <section class="health-block">
+          <h2 class="lab-h3">Retry waterfall</h2>
+          <table class="acct-table" id="waterfall"></table>
+          <p class="dash-note">Attempt 0 is the renewal on the billing clock. Later attempts should recover less and less; the retry caps keep the tail short.</p>
+        </section>
+        <section class="health-block">
+          <h2 class="lab-h3">When attempts go out (UTC hour)</h2>
+          <div class="hour-chart" id="hour-chart" role="img" aria-label="Merchant-initiated attempts by UTC hour"></div>
+          <p class="dash-note" id="hour-note"></p>
+        </section>
+        <section class="health-block">
+          <h2 class="lab-h3">Fraud &amp; velocity by MID (24h)</h2>
+          <table class="acct-table" id="risk"></table>
+          <h2 class="lab-h3 spaced">Circuit breakers</h2>
+          <table class="acct-table" id="breakers"></table>
+        </section>
+        <section class="health-block">
+          <h2 class="lab-h3">Approval by MID</h2>
+          <table class="acct-table" id="by-mid"></table>
+        </section>
+      </div>
+    </section>
+
+    <!-- ── Subscriptions ───────────────────────────────────── -->
+    <section class="lab-panel" id="panel-subs" role="tabpanel" aria-labelledby="tab-subs" hidden>
+      <div class="subs-head">
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" aria-pressed="true" data-filter="real">Real</button>
+          <button type="button" aria-pressed="false" data-filter="lab">Lab runs</button>
+          <button type="button" aria-pressed="false" data-filter="all">All</button>
+        </div>
+        <form class="test-form" id="test-form" hidden>
+          <span class="sandbox-tag">Sandbox</span>
+          <label class="sr-only" for="test-plan">Plan</label>
+          <select id="test-plan">
+            <option value="s-care-mo">Care Monthly</option>
+            <option value="s-care-yr">Care Annual</option>
+            <option value="s-pro-yr">Pro Annual (high value)</option>
+          </select>
+          <label class="sr-only" for="test-card">Test card number</label>
+          <input id="test-card" class="mono" value="4242424242424242" size="18" inputmode="numeric" />
+          <button type="submit" class="btn btn-secondary btn-sm">Create real test subscription</button>
+        </form>
+      </div>
+      <div class="table-scroll">
+        <table class="acct-table subs-table" id="subs"></table>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="chart-tip" id="chart-tip" role="tooltip" hidden></div>
+<script src="/js/inspector.js"></script>
+<script src="/js/billing.js"></script>
+</body>
+</html>

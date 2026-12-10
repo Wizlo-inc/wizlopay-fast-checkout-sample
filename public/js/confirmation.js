@@ -40,6 +40,43 @@ function renderSuccess(order) {
   document.getElementById('conf-order-id').textContent = orderId.slice(0, 8).toUpperCase();
   document.getElementById('conf-product').textContent   = order.product_name;
   document.getElementById('conf-amount').textContent    = formatCents(order.amount, order.currency);
+
+  // Plan orders start a subscription; link to the page where the customer manages it.
+  if (order.subscription_id) {
+    document.getElementById('success-sub').textContent =
+      `Thank you, ${order.first_name}! Your subscription is active. We've sent a confirmation to ${order.email}.`;
+    // What the customer agreed to, and when the next charge happens.
+    fetch(`/api/subscriptions/${encodeURIComponent(order.subscription_id)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        const s = d.subscription;
+        const row = (label, value) => {
+          const el = document.createElement('div');
+          el.className = 'order-summary-row';
+          el.innerHTML = `<span></span><span></span>`;
+          el.children[0].textContent = label;
+          el.children[1].textContent = value;
+          return el;
+        };
+        const total = summaryEl.querySelector('.order-summary-row.total');
+        summaryEl.insertBefore(row('Next charge', `${formatCents(s.amount, s.currency)} on ${new Date(s.current_period_end).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`), total);
+        const note = document.createElement('p');
+        note.className = 'consent-text conf-consent';
+        note.textContent = `You agreed to be charged ${formatCents(s.amount, s.currency)} every ${s.billing_interval} until you cancel. ` +
+          `If a payment fails we'll retry and let you know; you can update your card or cancel from your account page.`;
+        summaryEl.appendChild(note);
+      })
+      .catch(() => {});
+    const link = document.createElement('a');
+    link.className = 'btn btn-secondary btn-md';
+    link.style.marginTop = '8px';
+    link.style.marginRight = '8px';
+    link.href = `/account.html?subscription_id=${encodeURIComponent(order.subscription_id)}`;
+    link.textContent = 'Manage subscription';
+    const shop = document.getElementById('shop-again-btn');
+    shop.parentNode.insertBefore(link, shop);
+  }
 }
 
 // ── Upsell section — always shown ─────────────────────────────

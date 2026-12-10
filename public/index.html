@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop — WizloPay Demo</title>
   <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/inspector.css" />
 </head>
 <body>
 <div class="page-shell">
@@ -46,7 +47,7 @@
       <!-- Form card -->
       <div class="card">
         <h1 class="card-title">Tell us about yourself</h1>
-        <p class="card-subtitle">Fill in your details and choose a product to purchase.</p>
+        <p class="card-subtitle">Fill in your details, then choose a product or a plan.</p>
 
         <form id="details-form" novalidate>
 
@@ -81,14 +82,28 @@
           <div class="divider"></div>
 
           <!-- Product selection -->
-          <div class="field" style="margin-bottom: 28px;">
+          <div class="field">
             <label>Choose a product</label>
             <div class="product-grid" id="product-grid">
               <!-- Populated by JS -->
               <div style="grid-column: 1/-1; text-align: center; color: var(--wz-text-tertiary); padding: 20px;">Loading products…</div>
             </div>
-            <div class="field-error" id="err-product">Please select a product.</div>
           </div>
+
+          <!-- Subscription plans: kept apart from one-off products because they renew. -->
+          <fieldset class="plans" aria-describedby="plans-help">
+            <div class="plans-head">
+              <legend class="plans-title">Or subscribe to a plan</legend>
+              <div class="seg plans-seg" role="group" aria-label="Billing period">
+                <button type="button" data-interval="month" aria-pressed="true">Monthly</button>
+                <button type="button" data-interval="year" aria-pressed="false">Annual</button>
+              </div>
+            </div>
+            <p class="plans-help" id="plans-help">Renews automatically. You can cancel any time from your account page.</p>
+            <div class="plan-cards" id="plan-cards"></div>
+          </fieldset>
+          <div class="field-error" id="err-product">Choose a product or a plan.</div>
+          <div style="margin-bottom: 28px;"></div>
 
           <button type="submit" class="btn btn-primary btn-lg btn-full" id="submit-btn">
             Continue to checkout
@@ -103,6 +118,7 @@
 </div>
 
 <div id="toast"></div>
+<script src="/js/inspector.js"></script>
 <script src="/js/index.js"></script>
 </body>
 </html>
