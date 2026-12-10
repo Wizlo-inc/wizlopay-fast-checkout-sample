@@ -6,7 +6,8 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "db:init": "psql $DATABASE_URL -f ../schema.sql"
+    "db:init": "psql $DATABASE_URL -f ../schema.sql",
+    "test": "tsx --test src/**/*.test.ts"
   },
   "dependencies": {
     "@gr4vy/sdk": "^1.8.0",

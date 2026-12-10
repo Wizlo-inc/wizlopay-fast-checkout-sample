@@ -7,14 +7,18 @@ const submitBtn = document.getElementById('submit-btn');
 let selectedProductId = null;
 let products = [];
 
-// ── Load products from backend config ─────────────────────────
+// ── Load products and plans from backend config ───────────────
+let plans = [];
+let planInterval = 'month';
+
 async function loadProducts() {
   const res = await fetch('/api/config');
   const config = await res.json();
-  products = config.products;
+  plans = config.plans ?? [];
+  products = [...config.products, ...plans];
 
   productGrid.innerHTML = '';
-  products.forEach((p) => {
+  config.products.forEach((p) => {
     const card = document.createElement('div');
     card.className = 'product-card';
     card.dataset.id = p.id;
@@ -27,13 +31,58 @@ async function loadProducts() {
     card.addEventListener('click', () => selectProduct(p.id));
     productGrid.appendChild(card);
   });
+  renderPlans();
 }
+
+// Plans are grouped by family ("Wizlo Care", "Wizlo Pro"); the toggle picks the billing period.
+function renderPlans() {
+  const box = document.getElementById('plan-cards');
+  const families = {};
+  plans.forEach((p) => {
+    const family = p.name.replace(/\s+(Monthly|Annual)$/, '');
+    (families[family] ??= { family, description: p.description.replace(/,\s*billed (monthly|yearly)$/, '') })[p.interval] = p;
+  });
+  box.innerHTML = '';
+  Object.values(families).forEach((f) => {
+    const p = f[planInterval] ?? f.year ?? f.month;
+    const onlyAnnual = !f.month;
+    const saving = f.month && f.year ? f.month.amount * 12 - f.year.amount : 0;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'plan-card';
+    btn.dataset.id = p.id;
+    btn.setAttribute('aria-pressed', String(selectedProductId === p.id));
+    btn.innerHTML = `
+      <span class="plan-name">${f.family}</span>
+      <span class="plan-desc">${f.description}</span>
+      <span class="plan-price">${formatCents(p.amount, p.currency)}<span class="plan-per"> / ${p.interval}</span></span>
+      <span class="plan-note">${onlyAnnual && planInterval === 'month' ? 'Annual billing only'
+        : p.interval === 'year' && saving > 0 ? `${formatCents(saving, p.currency)} less than paying monthly`
+        : p.interval === 'year' ? 'Billed once a year' : 'Billed every month'}</span>`;
+    btn.addEventListener('click', () => selectProduct(p.id));
+    box.appendChild(btn);
+  });
+}
+
+document.querySelectorAll('.plans-seg button').forEach((b) => b.addEventListener('click', () => {
+  planInterval = b.dataset.interval;
+  document.querySelectorAll('.plans-seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  // Keep the same plan family selected when switching period.
+  const current = plans.find((p) => p.id === selectedProductId);
+  if (current) {
+    const family = current.name.replace(/\s+(Monthly|Annual)$/, '');
+    const twin = plans.find((p) => p.name.startsWith(family) && p.interval === planInterval);
+    if (twin) selectedProductId = twin.id;
+  }
+  renderPlans();
+}));
 
 function selectProduct(id) {
   selectedProductId = id;
   document.querySelectorAll('.product-card').forEach((c) => {
     c.classList.toggle('selected', c.dataset.id === id);
   });
+  document.querySelectorAll('.plan-card').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === id)));
   document.getElementById('err-product').classList.remove('show');
 }
 
@@ -78,6 +127,8 @@ form.addEventListener('submit', async (e) => {
         email:      document.getElementById('email').value.trim(),
         mobile:     document.getElementById('mobile').value.trim(),
         productId:  selectedProductId,
+        // Renewals and retries go out in the customer's local daytime.
+        timezone:   Intl.DateTimeFormat().resolvedOptions().timeZone,
       }),
     });
 

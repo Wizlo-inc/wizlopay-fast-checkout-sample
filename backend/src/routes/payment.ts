@@ -1,6 +1,10 @@
 import { Router, Request, Response } from "express";
 import pool from "../db";
 import { createGr4vyClient, getMerchantAccountId } from "../gr4vy";
+import { findPlan } from "../products";
+import { inspect, txSummary } from "../inspector";
+import { startSubscriptionFromOrder } from "../billing/subscriptions";
+import { billingConfig } from "../billing/config";
 
 const router = Router();
 
@@ -146,6 +150,19 @@ function shippingFromTransaction(tx: any): ShippingInput | null {
 
 /** Persist transaction outcome on the order. */
 async function recordTransaction(orderId: string, tx: any, shipping?: ShippingInput | null) {
+  const summary = txSummary(tx);
+  inspect({
+    kind: "request", title: `Checkout payment · ${(tx.amount / 100).toFixed(2)} ${tx.currency}`,
+    summary: `POST /transactions → ${tx.status}${tx.errorCode ? ` (${tx.errorCode})` : ""}`,
+    highlights: {
+      method: tx.paymentMethod?.method, paymentService: tx.paymentService?.displayName ?? "—",
+      paymentSource: tx.paymentSource ?? "—", merchantInitiated: tx.merchantInitiated, status: tx.status,
+    },
+    response: summary,
+    rule: tx.paymentSource === "recurring" ? "Stored credentials · the first customer payment starts the recurring series" : undefined,
+    code: "backend/src/routes/payment.ts",
+    outcome: /succeeded|pending/.test(tx.status) ? "ok" : /declined|failed/.test(tx.status) ? "declined" : "info",
+  });
   await pool.query(
     `UPDATE orders
      SET gr4vy_transaction_id    = $1,
@@ -156,6 +173,20 @@ async function recordTransaction(orderId: string, tx: any, shipping?: ShippingIn
      WHERE id = $5`,
     [tx.id, mapStatus(tx.status), shipping ? JSON.stringify(shipping) : null, tx.paymentMethod?.id ?? null, orderId]
   );
+
+  // Plan orders: the first payment starts the subscription (the billing engine takes the renewals).
+  if (SUCCESS_STATUSES.has(tx.status) && tx.status !== "processing") {
+    try {
+      await startSubscriptionFromOrder(orderId, tx);
+    } catch (err) {
+      console.error(`[billing] could not start subscription for order ${orderId}:`, err);
+    }
+  }
+}
+
+/** Subscription plans are charged again later, so they need a stored card: no BNPL, PayPal or wallets. */
+function planFor(order: any) {
+  return findPlan(order.product_id);
 }
 
 /** Shape a transaction into what the frontend needs to do next. */
@@ -211,11 +242,13 @@ router.post("/init", async (req: Request, res: Response) => {
         return { method: o.method, label: o.label, iconUrl: o.iconUrl, context: o.context ?? null };
       });
 
+    const plan = planFor(order);
     return res.json({
       sessionId: session.id,
       card:      byMethod.has("card"),
-      bnpl:      pick(BNPL_METHODS),
-      express:   pick(EXPRESS_METHODS),
+      bnpl:      plan ? [] : pick(BNPL_METHODS),
+      express:   plan ? [] : pick(EXPRESS_METHODS),
+      subscription: plan ? { interval: plan.interval, name: plan.name } : null,
     });
   } catch (err) {
     return sendError(res, err, "Could not start checkout");
@@ -246,8 +279,14 @@ router.post("/card", async (req: Request, res: Response) => {
         id:          order.gr4vy_checkout_session_id,
         redirectUrl: `${appUrl(req)}/api/payment/return?order_id=${orderId}`, // hosted 3DS
       },
-      store:         true,              // saved for card-on-file upsells
-      paymentSource: "ecommerce",
+      store:         true,              // saved for card-on-file upsells and subscription renewals
+      // A plan's first payment is the customer-initiated start of a recurring series;
+      // renewals reference it as merchant-initiated subsequent payments.
+      paymentSource: planFor(order) ? "recurring" : "ecommerce",
+      ...(planFor(order) ? { merchantInitiated: false, isSubsequentPayment: false } : {}),
+      // Start the series on the MID that will bill the renewals (first BILLING_MIDS entry).
+      // Without BILLING_MIDS, gr4vy Flow routes it.
+      ...(planFor(order) && billingConfig.mids[0] ? { paymentServiceId: billingConfig.mids[0] } : {}),
       cartItems:     cartItemsFor(order),
       externalIdentifier: orderId,
       metadata:      { checkout: "true" },
@@ -268,6 +307,7 @@ router.post("/redirect", async (req: Request, res: Response) => {
   if (!REDIRECT_METHODS.has(method)) return res.status(400).json({ error: "Unsupported method" });
   const order = orderId && await loadOrder(orderId);
   if (!order) return res.status(404).json({ error: "Order not found" });
+  if (planFor(order)) return res.status(400).json({ error: "Subscriptions can only be paid by card" });
 
   // PayPal is an express method: the buyer picks their address on PayPal and gr4vy
   // imports it (requires "Import shipping details" on the PayPal connection).
@@ -375,6 +415,7 @@ router.post("/wallet", async (req: Request, res: Response) => {
   if (!shipping?.line1) return res.status(400).json({ error: "Shipping address missing from wallet" });
   const order = orderId && await loadOrder(orderId);
   if (!order) return res.status(404).json({ error: "Order not found" });
+  if (planFor(order)) return res.status(400).json({ error: "Subscriptions can only be paid by card" });
 
   try {
     const gr4vy = createGr4vyClient();

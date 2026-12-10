@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T16:54:11+00:00",
+  "title": "Design System: WizloPay Fast Checkout Sample",
+  "extensions": {
+    "colorMeta": {
+      "brand-600": {
+        "role": "primary",
+        "displayName": "Wizlo Violet",
+        "canonical": "#6938ef",
+        "tonalRamp": [
+          "#5925dc",
+          "#6938ef",
+          "#7a5af8",
+          "#bdb4fe",
+          "#d9d6fe",
+          "#ebe9fe",
+          "#f4f3ff"
+        ]
+      },
+      "brand-700": {
+        "role": "primary",
+        "displayName": "Deep Violet",
+        "canonical": "#5925dc",
+        "tonalRamp": [
+          "#5925dc",
+          "#6938ef",
+          "#7a5af8",
+          "#bdb4fe",
+          "#d9d6fe",
+          "#ebe9fe",
+          "#f4f3ff"
+        ]
+      },
+      "brand-500": {
+        "role": "primary",
+        "displayName": "Bright Violet",
+        "canonical": "#7a5af8",
+        "tonalRamp": [
+          "#5925dc",
+          "#6938ef",
+          "#7a5af8",
+          "#bdb4fe",
+          "#d9d6fe",
+          "#ebe9fe",
+          "#f4f3ff"
+        ]
+      },
+      "brand-50": {
+        "role": "primary",
+        "displayName": "Violet Wash",
+        "canonical": "#f4f3ff",
+        "tonalRamp": [
+          "#5925dc",
+          "#6938ef",
+          "#7a5af8",
+          "#bdb4fe",
+          "#d9d6fe",
+          "#ebe9fe",
+          "#f4f3ff"
+        ]
+      },
+      "brand-100": {
+        "role": "primary",
+        "displayName": "Violet Tint",
+        "canonical": "#ebe9fe",
+        "tonalRamp": [
+          "#5925dc",
+          "#6938ef",
+          "#7a5af8",
+          "#bdb4fe",
+          "#d9d6fe",
+          "#ebe9fe",
+          "#f4f3ff"
+        ]
+      },
+      "brand-200": {
+        "role": "primary",
+        "displayName": "Violet Tint",
+        "canonical": "#d9d6fe",
+        "tonalRamp": [
+          "#5925dc",
+          "#6938ef",
+          "#7a5af8",
+          "#bdb4fe",
+          "#d9d6fe",
+          "#ebe9fe",
+          "#f4f3ff"
+        ]
+      },
+      "brand-300": {
+        "role": "primary",
+        "displayName": "Violet Tint",
+        "canonical": "#bdb4fe",
+        "tonalRamp": [
+          "#5925dc",
+          "#6938ef",
+          "#7a5af8",
+          "#bdb4fe",
+          "#d9d6fe",
+          "#ebe9fe",
+          "#f4f3ff"
+        ]
+      },
+      "gray-900": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#181d27",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-700": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#414651",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-600": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#535862",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-500": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#717680",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-300": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d5d7da",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-200": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e9eaeb",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-100": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#f5f5f5",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-50": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#fafafa",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "gray-25": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fdfdfd",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#181d27",
+          "#252b37",
+          "#414651",
+          "#535862",
+          "#717680",
+          "#a4a7ae",
+          "#d5d7da",
+          "#e9eaeb",
+          "#f5f5f5",
+          "#fafafa",
+          "#fdfdfd"
+        ]
+      },
+      "success-600": {
+        "role": "semantic",
+        "displayName": "Approved Green",
+        "canonical": "#079455",
+        "tonalRamp": [
+          "#067647",
+          "#079455",
+          "#ecfdf3"
+        ]
+      },
+      "success-700": {
+        "role": "semantic",
+        "displayName": "Approved Green Text",
+        "canonical": "#067647",
+        "tonalRamp": [
+          "#067647",
+          "#079455",
+          "#ecfdf3"
+        ]
+      },
+      "success-50": {
+        "role": "semantic",
+        "displayName": "Approved Wash",
+        "canonical": "#ecfdf3",
+        "tonalRamp": [
+          "#067647",
+          "#079455",
+          "#ecfdf3"
+        ]
+      },
+      "error-500": {
+        "role": "semantic",
+        "displayName": "Declined Red",
+        "canonical": "#f04438",
+        "tonalRamp": [
+          "#d92d20",
+          "#f04438",
+          "#fda29b",
+          "#fef3f2"
+        ]
+      },
+      "error-600": {
+        "role": "semantic",
+        "displayName": "Declined Red Text",
+        "canonical": "#d92d20",
+        "tonalRamp": [
+          "#d92d20",
+          "#f04438",
+          "#fda29b",
+          "#fef3f2"
+        ]
+      },
+      "error-300": {
+        "role": "semantic",
+        "displayName": "Retry-Stop Dash",
+        "canonical": "#fda29b",
+        "tonalRamp": [
+          "#d92d20",
+          "#f04438",
+          "#fda29b",
+          "#fef3f2"
+        ]
+      },
+      "error-50": {
+        "role": "semantic",
+        "displayName": "Declined Wash",
+        "canonical": "#fef3f2",
+        "tonalRamp": [
+          "#d92d20",
+          "#f04438",
+          "#fda29b",
+          "#fef3f2"
+        ]
+      },
+      "warning-500": {
+        "role": "semantic",
+        "displayName": "Failed Amber",
+        "canonical": "#f79009",
+        "tonalRamp": [
+          "#b54708",
+          "#f79009",
+          "#fedf89",
+          "#fffaeb"
+        ]
+      },
+      "warning-700": {
+        "role": "semantic",
+        "displayName": "Failed Amber Text",
+        "canonical": "#b54708",
+        "tonalRamp": [
+          "#b54708",
+          "#f79009",
+          "#fedf89",
+          "#fffaeb"
+        ]
+      },
+      "warning-200": {
+        "role": "semantic",
+        "displayName": "Amber Border",
+        "canonical": "#fedf89",
+        "tonalRamp": [
+          "#b54708",
+          "#f79009",
+          "#fedf89",
+          "#fffaeb"
+        ]
+      },
+      "warning-50": {
+        "role": "semantic",
+        "displayName": "Amber Wash",
+        "canonical": "#fffaeb",
+        "tonalRamp": [
+          "#b54708",
+          "#f79009",
+          "#fedf89",
+          "#fffaeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title, once per page; nothing above it."
+      },
+      "state": {
+        "displayName": "State",
+        "purpose": "Account page one-sentence subscription state."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and run titles."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Panel headings, inspector title."
+      },
+      "subsection": {
+        "displayName": "Subsection",
+        "purpose": "Sub-headings, tab labels, list item titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tables, status text, account rows."
+      },
+      "body-explain": {
+        "displayName": "Explain",
+        "purpose": "Decision-log reasoning and customer-step callouts, max 70ch."
+      },
+      "help": {
+        "displayName": "Help",
+        "purpose": "Help copy under headings, max 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers, fact labels, rule/path references."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Mark labels, lane annotations, source tags."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Health metrics; tabular numerals."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "MIDs, decline codes, IDs, file paths and raw JSON only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-xs",
+        "value": "0 1px 2px 0 rgba(16,24,40,.05)",
+        "purpose": "Text inputs at rest."
+      },
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 3px 0 rgba(16,24,40,.10), 0 1px 2px -1px rgba(16,24,40,.10)",
+        "purpose": "Cards, run panel, account hero."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 1px rgba(10,13,18,.18) inset, 0 -2px 0 0 rgba(10,13,18,.05) inset, 0 1px 2px 0 rgba(10,13,18,.05), 0 0 0 2px #fff, 0 0 0 4px #7a5af8",
+        "purpose": "Input focus and button focus-visible."
+      },
+      {
+        "name": "floating-toggle",
+        "value": "0 8px 20px -6px rgba(10,13,18,.35), 0 2px 4px rgba(10,13,18,.12)",
+        "purpose": "Inspector pill toggle only."
+      },
+      {
+        "name": "drawer-edge",
+        "value": "-16px 0 40px -20px rgba(10,13,18,.25)",
+        "purpose": "Inspector drawer only."
+      },
+      {
+        "name": "mark-halo",
+        "value": "0 0 0 3px #fdfdfd",
+        "purpose": "Lifts authorization marks off lane rules on the day axis."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "0.15s",
+        "purpose": "Hover/selection color and border changes; mark scale 1.25 with ease-out."
+      },
+      {
+        "name": "decision-flash",
+        "value": "background 0.6s",
+        "purpose": "Decision-log entry flashes brand-50 when its mark is selected. The one authored motion in the lab."
+      },
+      {
+        "name": "inspector-in",
+        "value": "0.28s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Inspector drawer slides 24px in with fade (bottom sheet rises 32px under 640px)."
+      },
+      {
+        "name": "toggle-lift",
+        "value": "0.2s cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Inspector toggle 1px lift on hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "All of the above disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "inspector-sheet",
+        "value": "640px"
+      },
+      {
+        "name": "lab-stack",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per region (Play next step, Subscribe, Pay).",
+      "html": "<button class=\"ds-btn-primary\">Play next step</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;font:600 14px Inter,system-ui,sans-serif;color:#fff;background:var(--wz-fg-brand-primary,#6938ef);border:1px solid var(--wz-fg-brand-primary,#6938ef);border-radius:var(--wz-radius-md,8px);cursor:pointer;transition:all .15s}.ds-btn-primary:hover{background:var(--wz-color-brand-700,#5925dc);border-color:var(--wz-color-brand-700,#5925dc)}.ds-btn-primary:active{transform:scale(.985)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #7a5af8}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions (Run engine tick, Reset).",
+      "html": "<button class=\"ds-btn-secondary\">Run engine tick</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;color:var(--wz-text-secondary,#414651);background:#fff;border:1px solid var(--wz-border-primary,#d5d7da);border-radius:var(--wz-radius-md,8px);cursor:pointer;transition:all .15s}.ds-btn-secondary:hover{background:var(--wz-bg-secondary,#fafafa)}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #7a5af8}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field with brand focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"you@example.com\">",
+      "css": ".ds-input{width:260px;padding:10px 14px;font:15px Inter,system-ui,sans-serif;color:#181d27;background:#fff;border:1px solid #d5d7da;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.05);outline:none;transition:border-color .15s,box-shadow .15s}.ds-input:focus{border-color:#7a5af8;box-shadow:0 0 0 2px #fff,0 0 0 4px #7a5af8}"
+    },
+    {
+      "name": "Section Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Hairline tab strip under the page title.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Scenario lab</button><button class=\"ds-tab\">Health</button><button class=\"ds-tab\">Subscriptions</button></div>",
+      "css": ".ds-tabs{display:flex;gap:20px;border-bottom:1px solid #e9eaeb;font-family:Inter,system-ui,sans-serif}.ds-tab{font:600 14px inherit;font-family:inherit;color:#535862;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 4px 12px;cursor:pointer}.ds-tab:hover{color:#414651}.ds-tab[aria-selected=true]{color:#5925dc;border-bottom-color:#6938ef}.ds-tab:focus-visible{outline:2px solid #7a5af8;outline-offset:2px;border-radius:4px}"
+    },
+    {
+      "name": "Source Tags",
+      "kind": "chip",
+      "refersTo": "source-tag-sim",
+      "description": "Scripted vs real data label; required on every scripted datum.",
+      "html": "<span class=\"ds-src ds-src-sim\">Scripted issuer</span> <span class=\"ds-src ds-src-real\">Real gr4vy</span>",
+      "css": ".ds-src{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.01em}.ds-src-sim{background:#f5f5f5;color:#414651;box-shadow:inset 0 0 0 1px #e9eaeb}.ds-src-real{background:#f4f3ff;color:#5925dc;box-shadow:inset 0 0 0 1px #d9d6fe}"
+    },
+    {
+      "name": "Result Chips",
+      "kind": "chip",
+      "refersTo": "result-ok",
+      "description": "Outcome stated in words with a tonal wash.",
+      "html": "<span class=\"ds-res ok\">Approved</span> <span class=\"ds-res bad\">Declined</span> <span class=\"ds-res warn\">Failed</span> <span class=\"ds-res info\">Scheduled</span>",
+      "css": ".ds-res{font:600 12px Inter,system-ui,sans-serif;padding:1px 8px;border-radius:999px}.ds-res.ok{background:#ecfdf3;color:#067647}.ds-res.bad{background:#fef3f2;color:#d92d20}.ds-res.warn{background:#fffaeb;color:#b54708}.ds-res.info{background:#f4f3ff;color:#5925dc}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White panel on the gray-50 canvas.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Payment method</div><p class=\"ds-card-sub\">Visa ending 4242, expires 12/28</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #e9eaeb;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px -1px rgba(16,24,40,.1);font-family:Inter,system-ui,sans-serif;max-width:360px}.ds-card-title{font-size:15px;font-weight:600;color:#181d27}.ds-card-sub{margin:6px 0 0;font-size:14px;color:#535862}"
+    },
+    {
+      "name": "Plan Choice Card",
+      "kind": "card",
+      "refersTo": "choice-card",
+      "description": "Selectable plan card in the shop.",
+      "html": "<button class=\"ds-plan\" aria-pressed=\"true\"><span class=\"ds-plan-name\">Monthly</span><span class=\"ds-plan-desc\">Billed every month</span><span class=\"ds-plan-price\">$19.00 <span class=\"ds-plan-per\">/ month</span></span></button>",
+      "css": ".ds-plan{display:flex;flex-direction:column;gap:2px;text-align:left;width:220px;padding:14px 16px;border-radius:12px;background:#fff;border:1.5px solid #e9eaeb;font-family:Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}.ds-plan:hover{border-color:#bdb4fe}.ds-plan[aria-pressed=true]{border-color:#6938ef;background:#f4f3ff}.ds-plan:focus-visible{outline:2px solid #7a5af8;outline-offset:2px}.ds-plan-name{font-size:14px;font-weight:600;color:#181d27}.ds-plan-desc{font-size:12.5px;color:#535862}.ds-plan-price{margin-top:10px;font-size:18px;font-weight:700;color:#181d27;font-variant-numeric:tabular-nums}.ds-plan-per{font-size:13px;font-weight:500;color:#535862}"
+    },
+    {
+      "name": "Plan Marks",
+      "kind": "custom",
+      "description": "Day-axis vocabulary: circle = authorization with glyph, square = message, line = deadline, outline = planned.",
+      "html": "<div class=\"ds-marks\"><span class=\"ds-dot ok\"><svg viewBox=\"0 0 16 16\"><path d=\"M4.5 8.2l2.3 2.3 4.7-4.9\"/></svg></span><span class=\"ds-dot bad\"><svg viewBox=\"0 0 16 16\"><path d=\"M5.5 5.5l5 5M10.5 5.5l-5 5\"/></svg></span><span class=\"ds-dot warn\"><svg viewBox=\"0 0 16 16\"><path d=\"M8 4.5v4.5M8 11.5v.01\"/></svg></span><span class=\"ds-dot planned\"></span><span class=\"ds-sq\"></span><span class=\"ds-sq planned\"></span><span class=\"ds-line\"></span></div>",
+      "css": ".ds-marks{display:flex;align-items:center;gap:18px;padding:16px;background:#fdfdfd;border:1px solid #e9eaeb;border-radius:12px}.ds-dot{width:16px;height:16px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px #fdfdfd;transition:transform .15s ease-out}.ds-dot:hover{transform:scale(1.25)}.ds-dot svg{width:100%;height:100%;display:block;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-dot.ok{background:#079455}.ds-dot.bad{background:#f04438}.ds-dot.warn{background:#f79009}.ds-dot.planned{background:#fff;box-shadow:inset 0 0 0 2px #6938ef,0 0 0 3px #fdfdfd}.ds-sq{width:12px;height:12px;border-radius:3px;background:#6938ef;display:inline-block}.ds-sq.planned{background:#fff;box-shadow:inset 0 0 0 1.5px #6938ef}.ds-line{width:0;height:28px;border-left:2px solid #f04438}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Instrument",
+    "overview": "Every screen in this sample is a working instrument with its own annotations printed on it. Wizlo purple on white and gray-50, Inter at modest sizes, hairline rules and tabular numerals: the surfaces stay quiet so the mechanism (what the payments layer did, when, and under which rule) is the loudest thing on the page. The billing engine is a lab you operate, not a wall of KPIs; the customer account page tells one subscriber in plain words what is happening to their money; the inspector drawer lets a developer see every request behind the screen.\n\nDensity is developer-grade but calm: 12-14px working text, 13-13.5px explanatory prose capped at 68-80ch, figures in tabular numerals. Structure comes from 1px hairlines and tonal fills (brand-50 for \"selected / engine voice\", gray-50 for \"secondary\"), not from boxes inside boxes. Status is always carried by a shape or a word as well as a hue. Scripted data is always labelled as scripted.\n\nInter is the incumbent Wizlo brand face and is kept deliberately, even though detectors flag it as common; the identity here is carried by the purple ramp, the mark vocabulary and the annotation discipline, not by the typeface.",
+    "keyCharacteristics": [
+      "Wizlo purple ramp plus a gray ramp; semantic success / error / warning ramps used only for outcomes.",
+      "Flat surfaces: hairline borders, tonal fills, one soft card shadow inherited from the incumbent system.",
+      "Tabular numerals on every amount, date, count and percentage.",
+      "A drawn mark vocabulary (circle, square, line, outline) on the dunning day axis.",
+      "Every engine decision cites its dunning rule and the source file that applied it.",
+      "Scripted vs real data is labelled, every time."
+    ],
+    "rules": [
+      {
+        "name": "The Outcome-Only Rule",
+        "body": "Green, red and amber mean approved, declined and failed. They never decorate, never mark a brand moment, and never appear without a shape or a word that says the same thing.",
+        "section": "colors"
+      },
+      {
+        "name": "The Violet Voice Rule",
+        "body": "Violet is the engine and the selection. Brand-600 fills, brand-700 speaks as text, brand-50 washes; a rule citation, a selected item and a planned mark share the color because they are all \"what the engine chose\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every amount, date, time, count and percentage sets `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono-Is-Data Rule",
+        "body": "`--wz-font-mono` is for MIDs, decline codes, IDs, file paths and raw JSON only. Never for headings, labels or decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Nothing sits above an h1. The page title is the first text in the main column; context lives in the topbar section label or in the line beneath the title.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separate with a 1px gray-200 rule or a tonal fill before reaching for a box or a shadow. Lists, logs, tables and tab strips are rule-separated, not carded.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do label every scripted value with a Scripted source tag and every live sandbox value as Real gr4vy; never leave the source implied.",
+      "Do carry every outcome by shape and word as well as color: circle with check / × / !, square, line, outline, plus a text label.",
+      "Do cite the dunning rule and the file path on every mark and every engine decision.",
+      "Do use the `--wz-color-warning-*` tokens for failed, past-due and sandbox states.",
+      "Do set tabular numerals on every number.",
+      "Do write customer-facing copy in plain words (\"Your bank declined the renewal\"); raw decline codes and MIDs belong only in developer surfaces, in mono.",
+      "Do keep motion to the decision-log flash, the inspector slide-in and small 0.15s state transitions, and switch them off under `prefers-reduced-motion`.",
+      "Do draw icons as inline stroked SVG."
+    ],
+    "donts": [
+      "Don't put an eyebrow, kicker or overline above an h1.",
+      "Don't use emoji as icons on any new surface.",
+      "Don't use `--wz-font-mono` for anything other than codes, IDs, paths and raw data.",
+      "Don't signal approved / declined / failed with color alone.",
+      "Don't hardcode hex values that already exist as `--wz-*` tokens.",
+      "Don't open a dashboard with a tile grid of KPIs; lead with the instrument and put figures where they explain it.",
+      "Don't add new shadows to flat in-page elements; depth comes from hairlines and tonal grounds."
+    ]
+  }
+}

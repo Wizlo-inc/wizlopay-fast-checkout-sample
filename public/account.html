@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your subscription — WizloPay Demo</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/inspector.css" />
+</head>
+<body>
+<div class="page-shell">
+  <header class="topbar">
+    <a href="/" class="topbar-logo">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="#6938ef"/>
+        <path d="M7 8h4l3 8 3-8h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 17h12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      WizloShop
+    </a>
+    <span class="topbar-section">Your subscription · <span id="plan-name">—</span></span>
+  </header>
+
+  <main class="main-content">
+    <div class="content-narrow acct">
+      <p class="empty-note" id="loading">Loading your subscription…</p>
+      <div class="acct-missing" id="load-error" hidden role="alert">
+        <h1 class="acct-state">We couldn't find this subscription</h1>
+        <p class="acct-explain">Check the link in your confirmation email, or contact support with your order number.</p>
+      </div>
+
+      <div id="account" hidden>
+        <!-- Where things stand, in plain words. When a payment is overdue, fixing it is the main action. -->
+        <section class="acct-hero" id="hero" data-tone="ok" aria-labelledby="state-title">
+          <h1 class="acct-state" id="state-title">—</h1>
+          <p class="acct-explain" id="state-explain"></p>
+          <dl class="acct-facts" id="state-facts"></dl>
+          <div class="acct-hero-actions" id="hero-actions" hidden>
+            <button type="button" class="btn btn-primary btn-md" id="hero-pay-btn">Update card</button>
+          </div>
+        </section>
+
+        <!-- In-app messages from the outreach schedule -->
+        <section class="card acct-section" id="messages-card" hidden aria-labelledby="messages-h">
+          <h2 class="acct-section-title" id="messages-h">Messages from us</h2>
+          <ul class="acct-messages" id="messages"></ul>
+        </section>
+
+        <!-- Payment method -->
+        <section class="card acct-section" id="pm-card" aria-labelledby="pm-h">
+          <h2 class="acct-section-title" id="pm-h">Payment method</h2>
+          <div class="acct-card-row">
+            <span class="acct-card-label">
+              <svg class="card-glyph" viewBox="0 0 24 16" aria-hidden="true"><rect x="0.75" y="0.75" width="22.5" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h22" stroke="currentColor" stroke-width="2"/></svg>
+              <span id="card-label">—</span>
+            </span>
+            <button type="button" class="btn btn-secondary btn-sm" id="update-card-btn">Update card</button>
+          </div>
+          <p class="acct-card-flag" id="card-flag" hidden></p>
+          <!-- Outside the form: stays visible after a decline resets the form -->
+          <div class="acct-error" id="card-error" hidden role="alert">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.75v3.75M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span id="card-error-text"></span>
+          </div>
+
+          <div id="card-form" hidden>
+            <div class="card-fields" id="card-fields">
+              <div class="card-field card-field-full"><div id="cc-number"></div></div>
+              <div class="card-field"><div id="cc-expiry"></div></div>
+              <div class="card-field"><div id="cc-cvv"></div></div>
+            </div>
+            <div class="field-error card-errors" id="err-card" role="alert" aria-live="polite"></div>
+            <p class="consent-text" id="card-consent"></p>
+            <div class="acct-actions">
+              <button type="button" class="btn btn-primary btn-md" id="save-card-btn">Save card</button>
+              <button type="button" class="btn btn-secondary btn-md" id="cancel-card-btn">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- History: each charge, as the bank saw it -->
+        <section class="card acct-section" aria-labelledby="history-h">
+          <h2 class="acct-section-title" id="history-h">Billing history</h2>
+          <ol class="acct-history" id="history"></ol>
+        </section>
+
+        <p class="acct-cancel"><button type="button" class="link-btn" id="cancel-sub-btn">Cancel subscription</button></p>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/js/inspector.js"></script>
+<script src="/js/account.js"></script>
+</body>
+</html>

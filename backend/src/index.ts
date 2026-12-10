@@ -8,7 +8,11 @@ import ordersRouter from "./routes/orders";
 import paymentRouter from "./routes/payment";
 import upsellRouter from "./routes/upsell";
 import webhooksRouter from "./routes/webhooks";
-import { MAIN_PRODUCTS, UPSELL_PRODUCTS } from "./products";
+import subscriptionsRouter from "./routes/subscriptions";
+import inspectorRouter from "./routes/inspector";
+import billingRouter from "./routes/billing";
+import { startBillingEngine } from "./billing/engine";
+import { MAIN_PRODUCTS, UPSELL_PRODUCTS, SUBSCRIPTION_PLANS } from "./products";
 
 const app = express();
 const PORT = process.env.PORT ?? 4000;
@@ -31,6 +35,9 @@ app.use("/api/orders", ordersRouter);
 app.use("/api/payment", paymentRouter);
 app.use("/api/upsell", upsellRouter);
 app.use("/api/webhooks", webhooksRouter);
+app.use("/api/subscriptions", subscriptionsRouter);
+app.use("/api/billing", billingRouter);
+app.use("/api/inspector", inspectorRouter);
 
 // Expose public config the frontend needs (no secrets)
 app.get("/api/config", (_req, res) => {
@@ -40,6 +47,7 @@ app.get("/api/config", (_req, res) => {
     merchantAccountId: process.env.WIZLOPAY_MERCHANT_ACCOUNT_ID ?? process.env.GR4VY_MERCHANT_ACCOUNT_ID ?? null,
     products: MAIN_PRODUCTS,
     upsellProducts: UPSELL_PRODUCTS,
+    plans: SUBSCRIPTION_PLANS,
   });
 });
 
@@ -59,4 +67,5 @@ app.get("*", (_req, res) => {
 app.listen(PORT, () => {
   console.log(`✓ Checkout server running at http://localhost:${PORT}`);
   console.log(`  gr4vy instance: ${process.env.GR4VY_ID ?? "(not set)"} [${process.env.GR4VY_ENVIRONMENT ?? "sandbox"}]`);
+  startBillingEngine();
 });
